@@ -1,7 +1,8 @@
-@import url("https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./site.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -24,56 +25,75 @@
   --color-ring: var(--ring);
   --color-neon: var(--neon);
   --color-cyan: var(--cyan);
-  --font-display: "Clash Display", "Space Grotesk", system-ui, sans-serif;
+  --color-tx: var(--tx);
+  --color-tx2: var(--tx2);
+  --color-mut: var(--mut);
+  --color-lilac: var(--lilac);
+  --color-mint: var(--mint);
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
   --radius: 0.75rem;
-  --background: oklch(0.14 0 0);
-  --foreground: oklch(0.98 0 0);
-  --card: oklch(0.18 0 0);
-  --card-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.98 0 0);
-  --primary-foreground: oklch(0.14 0 0);
-  --secondary: oklch(0.7 0 0);
-  --secondary-foreground: oklch(0.14 0 0);
-  --muted: oklch(0.22 0 0);
-  --muted-foreground: oklch(0.65 0 0);
-  --accent: oklch(0.98 0 0);
-  --accent-foreground: oklch(0.14 0 0);
-  --border: oklch(0.28 0 0);
-  --input: oklch(0.28 0 0);
-  --ring: oklch(0.98 0 0);
-  --neon: oklch(0.98 0 0);
-  --cyan: oklch(0.7 0 0);
+
+  /* reference palette */
+  --bg: #0c0f16;
+  --bg-deep: #08090c;
+  --card: #141925;
+  --raised: #1b2232;
+  --frame: #080a10;
+  --tx: #f8fafc;
+  --tx2: #cbd5e1;
+  --mut: #8b98b0;
+  --dim: #5d6a82;
+  --ink: #0f141e;
+  --ink2: rgba(15, 20, 30, 0.72);
+  --hair: rgba(255, 255, 255, 0.09);
+  --hair2: rgba(255, 255, 255, 0.045);
+  --lilac: #b8a5ff;
+  --green: #4ade9a;
+  --amber: #f5c663;
+  --blue: #5bc2ff;
+  --coral: #ff9885;
+  --mint: #5eead4;
+  --success: #5af29b;
+  --danger: #ff7b7b;
+  --pad: clamp(20px, 4vw, 48px);
+  --spad: clamp(96px, 10vw, 144px);
+  --h2: clamp(38px, 5vw, 64px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* shadcn token bridge */
+  --background: var(--bg-deep);
+  --foreground: var(--tx);
+  --card-foreground: var(--tx);
+  --primary: var(--tx);
+  --primary-foreground: var(--ink);
+  --secondary: var(--raised);
+  --secondary-foreground: var(--tx);
+  --muted: var(--raised);
+  --muted-foreground: var(--mut);
+  --accent: var(--raised);
+  --accent-foreground: var(--tx);
+  --border: var(--hair);
+  --input: var(--hair);
+  --ring: var(--lilac);
+  --neon: var(--lilac);
+  --cyan: var(--blue);
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html, body { background-color: #0a0a0a; color: var(--color-foreground); }
-  body { font-family: "Space Grotesk", system-ui, sans-serif; }
-}
-
-@layer utilities {
-  .shiny-text {
-    background: linear-gradient(120deg, #737373 20%, #fafafa 50%, #737373 80%);
-    background-size: 200% auto;
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: shine 4s linear infinite;
+  * {
+    border-color: var(--color-border);
   }
-  @keyframes shine {
-    0% { background-position: 200% center; }
-    100% { background-position: -200% center; }
+  html,
+  body {
+    background-color: var(--bg-deep);
+    color: var(--tx);
   }
-  .border-glow {
-    position: relative;
-    transition: all 0.3s ease;
-  }
-  .border-glow:hover {
-    box-shadow: 0 0 25px rgba(250, 250, 250, 0.25), 0 0 50px rgba(163, 163, 163, 0.2);
-    border-color: #fafafa;
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
 }

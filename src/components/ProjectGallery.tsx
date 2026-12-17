@@ -1,115 +1,118 @@
-import { motion } from "framer-motion";
-import { ArrowUpRight, Figma, Code2, Github, Users, UserRound } from "lucide-react";
+import type { CSSProperties, PointerEvent } from "react";
+import { ArrowUpRight, Code2, ExternalLink, Figma, Github } from "lucide-react";
+import type { Project } from "@/data/portfolio";
 
-interface Project {
-  title: string;
-  image: string;
-  desc: string;
-  link?: string;
-  repo?: string;
-  tags?: string[];
-  course?: string;
-  team?: boolean;
+const accents = ["lilac", "green", "blue", "amber", "coral", "mint"];
+
+function hostOf(p: Project) {
+  const url = p.link || p.repo || "";
+  if (!url) return "local project";
+  return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
 }
 
-interface ProjectGalleryProps {
-  items: Project[];
-}
+export function ProjectGallery({ items, offset = 0 }: { items: Project[]; offset?: number }) {
+  const onMove = (e: PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
 
-export function ProjectGallery({ items }: ProjectGalleryProps) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {items.map((project) => {
+    <div className="pgrid">
+      {items.map((project, i) => {
         const isFigma = project.tags?.includes("Figma");
+        const preview = project.link || project.repo;
         return (
-          <motion.div
-            key={project.title}
-            whileHover={{ y: -8 }}
-            transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-            className="group relative flex flex-col rounded-2xl border border-white/10 bg-[#171717]/70 backdrop-blur-md overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:border-[#fafafa]/30 transition-colors"
+          <article
+            key={`${project.title}-${project.course ?? ""}`}
+            className="pcard rv"
+            onPointerMove={onMove}
+            style={
+              {
+                "--acc": `var(--${accents[(i + offset) % accents.length]})`,
+                transitionDelay: `${Math.min(i, 3) * 0.05}s`,
+              } as CSSProperties
+            }
           >
-            {/* Image */}
-            <div className="relative aspect-[4/3] overflow-hidden bg-[#0f0f0f]">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              {/* badges */}
-              <div className="absolute top-3 left-3 flex flex-col gap-1.5 items-start">
-                {project.course && (
-                  <div className="px-2.5 py-1 rounded-full bg-[#0a0a0a]/80 backdrop-blur-md border border-white/10 text-[10px] font-mono text-foreground/70 uppercase tracking-wider">
-                    {project.course}
-                  </div>
-                )}
-                {project.team !== undefined && (
-                  <div
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10px] font-mono uppercase tracking-wider backdrop-blur-md ${
-                      project.team
-                        ? "bg-sky-500/15 border-sky-400/30 text-sky-300"
-                        : "bg-emerald-500/15 border-emerald-400/30 text-emerald-300"
-                    }`}
+            <div
+              className={`pcard__frame ${project.imageFit === "contain" ? "pcard__frame--contain" : ""}`}
+              style={project.imageBg ? { background: project.imageBg } : undefined}
+            >
+              <div className="pcard__bar">
+                <i />
+                <i />
+                <i />
+                <span className="pcard__url">{hostOf(project)}</span>
+              </div>
+              <div className="pcard__shot">
+                {preview ? (
+                  <a
+                    href={preview}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open ${project.title}`}
                   >
-                    {project.team ? <Users className="w-3 h-3" /> : <UserRound className="w-3 h-3" />}
-                    {project.team ? "Kelompok" : "Mandiri"}
-                  </div>
+                    <img src={project.image} alt={`${project.title} preview`} loading="lazy" />
+                  </a>
+                ) : (
+                  <img src={project.image} alt={`${project.title} preview`} loading="lazy" />
                 )}
               </div>
             </div>
 
-            {/* Content */}
-            <div className="flex flex-col flex-1 p-5 md:p-6">
-              <div className="flex items-center gap-2 mb-2">
+            <div className="pcard__body">
+              <div className="pcard__meta">
                 {isFigma ? (
-                  <Figma className="w-4 h-4 text-[#a3a3a3]" />
+                  <Figma size={12} aria-hidden="true" />
                 ) : (
-                  <Code2 className="w-4 h-4 text-[#a3a3a3]" />
+                  <Code2 size={12} aria-hidden="true" />
                 )}
-                <h3 className="text-xl font-bold text-foreground group-hover:text-[#fafafa] transition">
-                  {project.title}
-                </h3>
+                <b>{project.course ?? (isFigma ? "Design" : "Development")}</b>
+                <span>· {project.team ? "Team" : "Solo"}</span>
               </div>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">
-                {project.desc}
-              </p>
+              <h3>{project.title}</h3>
+              <p>{project.desc}</p>
               {project.tags && project.tags.length > 0 && (
-                <div className="flex flex-wrap gap-2 mb-5">
+                <div className="pcard__tags">
                   {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 text-[10px] font-mono rounded-full border border-white/10 text-foreground/60 uppercase tracking-wider"
-                    >
+                    <span className="ptag" key={tag}>
                       {tag}
                     </span>
                   ))}
                 </div>
               )}
-              <div className="flex flex-wrap gap-2.5 mt-auto">
+              <div className="pcard__foot">
                 {project.link && (
                   <a
+                    className="btn btn--ink btn--sm"
                     href={project.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#fafafa] text-black font-semibold text-sm hover:shadow-[0_0_24px_#fafafa] transition-shadow"
                   >
-                    Buka Project
-                    <ArrowUpRight className="w-4 h-4" />
+                    {isFigma ? (
+                      <>
+                        <Figma aria-hidden="true" /> Open Figma <ExternalLink aria-hidden="true" />
+                      </>
+                    ) : (
+                      <>
+                        Live site <ArrowUpRight className="btn__arw" />
+                      </>
+                    )}
                   </a>
                 )}
                 {project.repo && (
                   <a
+                    className="btn btn--paper btn--sm"
                     href={project.repo}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-white/20 text-sm font-semibold hover:border-[#fafafa]/50 hover:text-[#fafafa] transition"
                   >
-                    <Github className="w-4 h-4" />
-                    GitHub
+                    <Github aria-hidden="true" /> GitHub
                   </a>
                 )}
               </div>
             </div>
-          </motion.div>
+          </article>
         );
       })}
     </div>

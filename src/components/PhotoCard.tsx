@@ -1,58 +1,66 @@
-import { motion } from "framer-motion";
+import { Blob } from "./site/Blob";
+import { totalProjects } from "@/data/portfolio";
 
 export function PhotoCard() {
   return (
-    <div className="w-full h-[480px] sm:h-[560px] md:h-[640px] lg:h-[700px] flex items-center justify-center">
-      <motion.div
-        initial={{ opacity: 0, y: 30, rotate: -3 }}
-        animate={{ opacity: 1, y: 0, rotate: -3 }}
-        whileHover={{ rotate: 0, y: -8, scale: 1.02 }}
-        transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
-        className="relative w-[260px] sm:w-[300px] md:w-[340px] lg:w-[380px] max-w-[80%]"
-      >
-        {/* lanyard string */}
-        <div className="absolute -top-20 sm:-top-32 left-1/2 -translate-x-1/2 w-px h-20 sm:h-32 bg-gradient-to-b from-transparent via-white/20 to-white/40" />
-        <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-12 h-3 rounded-t-full bg-gradient-to-b from-[#262626] to-[#171717] border border-white/10" />
+    <div className="mock" aria-label="Profile window of Rizky Putra Ichfiandra">
+      <div className="mock__bar">
+        <span className="mock__lb" />
+        <span className="mock__lb" />
+        <span className="mock__lb" />
+        <span className="mock__title">andra.dev — profile.tsx</span>
+        <span className="mock__chip">open to work</span>
+      </div>
 
-        {/* card */}
-        <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-[#171717] via-[#0f0f0f] to-[#0a0a0a] shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
-          {/* clip */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1 w-16 h-6 rounded-b-lg bg-gradient-to-b from-[#404040] to-[#262626] border border-white/10 z-20" />
+      <div className="mock__strip">
+        <span className="mstrip__item is-on">
+          <Blob size={22} shape="nuage" color="orange" />
+          Profile<em>1</em>
+        </span>
+        <span className="mstrip__item">
+          <Blob size={22} shape="galet" color="blue" delay={0.4} />
+          Stack<em>17</em>
+        </span>
+        <span className="mstrip__item">
+          <Blob size={22} shape="carre" color="green" delay={0.8} />
+          Projects<em>{totalProjects}</em>
+        </span>
+      </div>
 
-          {/* photo */}
-          <div className="relative aspect-[3/4] overflow-hidden">
-            <img
-              src="/andra.jpeg"
-              alt="Rizky Putra Ichfiandra"
-              className="w-full h-full object-cover"
-            />
-            {/* subtle gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/80 via-transparent to-transparent" />
-          </div>
-
-          {/* info bar */}
-          <div className="p-5 border-t border-white/10 bg-[#0a0a0a]/60 backdrop-blur-md">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-mono text-[#a3a3a3] tracking-widest uppercase">
-                ID CARD
-              </span>
-              <span className="text-[10px] font-mono text-[#a3a3a3] tracking-widest">2026</span>
-            </div>
-            <h3 className="text-lg md:text-xl font-bold text-foreground leading-tight">
-              Rizky Putra Ichfiandra
-            </h3>
-            <p className="text-xs md:text-sm font-mono text-foreground/60 mt-1">
-              FullStack Developer · Indonesia
-            </p>
-          </div>
-
-          {/* shine effect */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.03] to-transparent"
-          />
+      <div className="mock__body">
+        <div className="mock__photo">
+          <img src="/andra.jpeg" alt="Rizky Putra Ichfiandra" />
         </div>
-      </motion.div>
+        <div className="mock__info">
+          <span className="mock__path">~/andra/whoami</span>
+          <h3>Rizky Putra Ichfiandra</h3>
+          <p>
+            A Computer Science student who designs and builds web products — from the first
+            wireframe to the last deploy.
+          </p>
+          <div className="mock__rows">
+            <div className="mock__row">
+              <span>role</span>
+              <b>Software Engineer · UI/UX</b>
+            </div>
+            <div className="mock__row">
+              <span>focus</span>
+              <b>React · TypeScript · AI/ML</b>
+            </div>
+            <div className="mock__row">
+              <span>location</span>
+              <b>Cileungsi, Indonesia</b>
+            </div>
+            <div className="mock__row">
+              <span>status</span>
+              <b>Available for work</b>
+            </div>
+          </div>
+          <div className="mock__cmd">
+            <i>$</i> npx andra --contact <span className="cursor" />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

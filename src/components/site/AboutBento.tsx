@@ -1,0 +1,83 @@
+import type { CSSProperties } from "react";
+import { skills } from "@/data/portfolio";
+import { MascotNetwork } from "./MascotNetwork";
+
+const focus = [
+  { tag: "building", text: "KARM — SaaS" },
+  { tag: "building", text: "SyncTrack — SaaS" },
+  { tag: "research", text: "ABSA on Informal Indonesian · mBERT" },
+  { tag: "studying", text: "Computer Science · Software Engineering" },
+];
+
+export function AboutBento() {
+  return (
+    <section className="sec" id="about" aria-labelledby="about-title">
+      <MascotNetwork variant="about" />
+      <div className="wrap">
+        <header className="sechead rv">
+          <span className="eyebrow">Tentang saya</span>
+          <h2 id="about-title">
+            Kenalan <em>dulu.</em>
+          </h2>
+          <p className="lead">I care how it works. I care more how it feels.</p>
+        </header>
+
+        <div className="fgrid">
+          <article className="fcard fcard--bio rv">
+            <div className="bio__photo">
+              <img src="/projects/anim.jpeg" alt="Rizky Putra Ichfiandra" loading="lazy" />
+            </div>
+            <div className="bio__body">
+              <h3>Hi — I&apos;m Andra.</h3>
+              <p>
+                I&apos;m <b>Rizky Putra Ichfiandra</b> — most people just call me Andra. Computer
+                Science student, Software Engineering track, and someone who genuinely can&apos;t
+                leave an interface alone until it feels right.
+              </p>
+              <p>
+                I care about the small things: how a page loads, where the eye lands first, whether
+                a button feels like it wants to be pressed. Design and code aren&apos;t separate
+                jobs to me — they&apos;re the same decision made twice. I build, I break things, I
+                read the docs at 2 AM, and I ship.
+              </p>
+              <span className="bio__sig">— Cileungsi, Indonesia · GMT+7</span>
+            </div>
+          </article>
+
+          <article className="fcard fcard--focus rv" style={{ transitionDelay: "0.08s" }}>
+            <div className="fcard__txt">
+              <h3>Current focus</h3>
+              <p>Yang lagi saya kerjakan minggu ini.</p>
+            </div>
+            <ul className="focus__list">
+              {focus.map((f) => (
+                <li className="focus__row" key={f.text}>
+                  <span>{f.tag}</span>
+                  <b>{f.text}</b>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          <article className="fcard fcard--skills rv" style={{ transitionDelay: "0.12s" }}>
+            <div className="fcard__txt">
+              <div>
+                <h3>Tech stack</h3>
+                <p>Alat yang saya pakai sehari-hari.</p>
+              </div>
+              <span className="eyebrow">{skills.length} tools</span>
+            </div>
+            <div className="skills__grid">
+              {skills.map(({ Icon, label, color }) => (
+                <div className="skill" key={label} style={{ "--brand": color } as CSSProperties}>
+                  <Icon aria-hidden="true" />
+                  <span>{label}</span>
+                </div>
+              ))}
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}
