@@ -1209,6 +1209,71 @@ button {
   line-height: 1.6;
   color: var(--tx2);
 }
+.aboutvid {
+  grid-column: span 12;
+}
+.aboutvid__bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 26px 32px 20px;
+}
+.aboutvid__bar h3 {
+  margin-top: 10px;
+}
+.aboutvid__meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--mut);
+  white-space: nowrap;
+}
+.aboutvid__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: 0 14px 14px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #05070b;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.aboutvid__frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #05070b;
+}
+.aboutvid__play {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  background: radial-gradient(closest-side, rgba(6, 8, 13, 0.72), rgba(6, 8, 13, 0.22));
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.aboutvid__play svg {
+  width: 46px;
+  height: 46px;
+  padding: 12px;
+  border-radius: 50%;
+  background: var(--lilac);
+  color: var(--ink);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s var(--ease);
+}
+.aboutvid__play:hover svg,
+.aboutvid__play:focus-visible svg {
+  transform: scale(1.08);
+}
 .fcard--bio {
   grid-column: span 7;
   display: grid;
@@ -3249,6 +3314,17 @@ textarea.input {
   }
   .fcard__txt {
     padding: 22px 20px 24px;
+  }
+  .aboutvid__bar {
+    padding: 20px 20px 16px;
+  }
+  .aboutvid__frame {
+    margin: 0 10px 10px;
+    border-radius: 14px;
+  }
+  .aboutvid__play {
+    flex-direction: column;
+    font-size: 14px;
   }
   .bio__body {
     padding: 22px 20px;

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { skills } from "@/data/portfolio";
+import { AboutVideo } from "./AboutVideo";
 import { MascotNetwork } from "./MascotNetwork";
 
 const focus = [
@@ -25,6 +26,8 @@ export function AboutBento() {
         </header>
 
         <div className="fgrid">
+          <AboutVideo />
+
           <article className="fcard fcard--bio rv">
             <div className="bio__photo">
               <img src="/projects/anim.jpeg" alt="Rizky Putra Ichfiandra" loading="lazy" />
