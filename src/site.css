@@ -1243,7 +1243,7 @@ button {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   background: #05070b;
 }
 .aboutvid__play {
@@ -3315,12 +3315,17 @@ textarea.input {
   .fcard__txt {
     padding: 22px 20px 24px;
   }
+  .aboutvid {
+    margin-inline: calc(var(--pad) * -1);
+    border-radius: 0;
+    border-inline: 0;
+  }
   .aboutvid__bar {
-    padding: 20px 20px 16px;
+    padding: 20px var(--pad) 16px;
   }
   .aboutvid__frame {
-    margin: 0 10px 10px;
-    border-radius: 14px;
+    margin: 0;
+    border-radius: 0;
   }
   .aboutvid__play {
     flex-direction: column;
@@ -3404,16 +3409,45 @@ textarea.input {
   }
 }
 @media (max-width: 1180px) {
-  .mnet--hero-left,
-  .mnet--hero-right,
+  .mnet--hero-left {
+    left: -56px;
+    top: 96px;
+    scale: 0.62;
+    transform-origin: top left;
+    opacity: 0.5;
+  }
+  .mnet--hero-right {
+    right: -56px;
+    top: 300px;
+    scale: 0.62;
+    transform-origin: top right;
+    opacity: 0.5;
+  }
   .mnet--about {
-    display: none;
+    right: -56px;
+    top: calc(var(--spad) - 44px);
+    scale: 0.58;
+    transform-origin: top right;
+    opacity: 0.45;
   }
 }
 @media (max-width: 1040px) {
-  .mnet--lens-left,
+  .mnet--lens-left {
+    left: -56px;
+    top: 30px;
+    translate: 0;
+    scale: 0.56;
+    transform-origin: top left;
+    opacity: 0.5;
+  }
   .mnet--lens-right {
-    display: none;
+    right: -56px;
+    top: auto;
+    bottom: 0;
+    translate: 0;
+    scale: 0.56;
+    transform-origin: bottom right;
+    opacity: 0.5;
   }
   .peek {
     top: 10px;
