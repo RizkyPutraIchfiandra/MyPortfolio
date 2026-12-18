@@ -1965,8 +1965,6 @@ button {
 
 /* ---------- process / teams ---------- */
 .teams {
-  position: relative;
-  isolation: isolate;
   padding-top: var(--spad);
 }
 .teams__grid {
@@ -2949,9 +2947,9 @@ textarea.input {
   position: absolute;
   right: -4px;
   top: 0;
-  width: 34px;
-  height: 29px;
-  rotate: -18deg;
+  width: var(--pw, 34px);
+  height: auto;
+  rotate: var(--rot, -18deg);
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
 }
 .edeco__fly.is-flip .edeco__trail,
