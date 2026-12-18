@@ -4,12 +4,14 @@ import { PhotoCard } from "@/components/PhotoCard";
 import { stats } from "@/data/portfolio";
 import { Beam } from "./Beam";
 import { Blob } from "./Blob";
+import { EdgeDeco } from "./EdgeDeco";
 import { MascotNetwork } from "./MascotNetwork";
 
 export function Hero() {
   return (
     <section className="hero" id="top">
       <Beam />
+      <EdgeDeco variant="hero" />
       <MascotNetwork variant="hero-left" />
       <MascotNetwork variant="hero-right" />
 
@@ -29,8 +31,8 @@ export function Hero() {
         </h1>
 
         <p className="hero__lead">
-          I design and build <b>web &amp; mobile products</b> — from Figma wireframes to shipped
-          React apps — with a soft spot for clean UI, motion, and applied AI.
+          I build <b>websites &amp; mobile apps</b> — from the first Figma sketch to React code that
+          actually runs. Lately I&apos;ve been playing with AI models too.
         </p>
 
         <div className="hero__role">

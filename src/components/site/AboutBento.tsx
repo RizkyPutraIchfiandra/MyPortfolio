@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { skills } from "@/data/portfolio";
+import { EdgeDeco } from "./EdgeDeco";
 import { MascotNetwork } from "./MascotNetwork";
 
 const focus = [
@@ -12,6 +13,7 @@ const focus = [
 export function AboutBento() {
   return (
     <section className="sec" id="about" aria-labelledby="about-title">
+      <EdgeDeco variant="about" />
       <MascotNetwork variant="about" />
       <div className="wrap">
         <header className="sechead rv">
@@ -19,7 +21,9 @@ export function AboutBento() {
           <h2 id="about-title">
             Kenalan <em>dulu.</em>
           </h2>
-          <p className="lead">I care how it works. I care more how it feels.</p>
+          <p className="lead">
+            Mahasiswa Ilmu Komputer yang suka desain, ngoding, dan proyek yang beneran dipakai.
+          </p>
         </header>
 
         <div className="fgrid">
@@ -28,17 +32,16 @@ export function AboutBento() {
               <img src="/projects/anim.jpeg" alt="Rizky Putra Ichfiandra" loading="lazy" />
             </div>
             <div className="bio__body">
-              <h3>Hi — I&apos;m Andra.</h3>
+              <h3>Halo, aku Andra.</h3>
               <p>
-                I&apos;m <b>Rizky Putra Ichfiandra</b> — most people just call me Andra. Computer
-                Science student, Software Engineering track, and someone who genuinely can&apos;t
-                leave an interface alone until it feels right.
+                Nama lengkapku <b>Rizky Putra Ichfiandra</b>, tapi cukup panggil Andra. Sekarang
+                kuliah di Ilmu Komputer, jalur Software Engineering, sambil mengerjakan beberapa
+                proyek web dan mobile sendiri.
               </p>
               <p>
-                I care about the small things: how a page loads, where the eye lands first, whether
-                a button feels like it wants to be pressed. Design and code aren&apos;t separate
-                jobs to me — they&apos;re the same decision made twice. I build, I break things, I
-                read the docs at 2 AM, and I ship.
+                Aku lebih suka mengerjakan produk dari awal sampai rilis: ngobrolin kebutuhannya,
+                bikin desain di Figma, lalu ngoding frontend dan backend-nya. Soal tampilan, aku
+                cukup detail — kadang sampai urusan jarak dan kecepatan animasi.
               </p>
               <span className="bio__sig">— Cileungsi, Indonesia · GMT+7</span>
             </div>

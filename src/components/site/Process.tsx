@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Code2, PenTool, Rocket, Search } from "lucide-react";
+import { EdgeDeco } from "./EdgeDeco";
 
 const steps = [
   {
@@ -68,6 +69,7 @@ export function Process() {
 
   return (
     <section className="teams" id="process" aria-labelledby="process-title">
+      <EdgeDeco variant="process" />
       <div className="wrap teams__grid">
         <header className="teams__side rv">
           <span className="eyebrow">Proses kerja</span>

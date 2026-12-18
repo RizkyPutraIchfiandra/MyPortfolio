@@ -1,4 +1,5 @@
 import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { EdgeDeco } from "./EdgeDeco";
 
 const faqs = [
   {
@@ -34,6 +35,7 @@ const faqs = [
 export function Faq() {
   return (
     <section className="sec" id="faq" aria-labelledby="faq-title">
+      <EdgeDeco variant="faq" />
       <div className="wrap">
         <div className="faq__grid">
           <div className="faq__side rv">

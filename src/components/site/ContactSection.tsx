@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { ArrowUpRight, FileText, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { EdgeDeco } from "./EdgeDeco";
 
 const cards = [
   {
@@ -40,6 +41,7 @@ const cards = [
 export function ContactSection() {
   return (
     <section className="sec" id="contact" aria-labelledby="contact-title">
+      <EdgeDeco variant="contact" />
       <div className="wrap">
         <header className="sechead rv">
           <span className="eyebrow">Kontak</span>

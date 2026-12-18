@@ -1,5 +1,6 @@
 import { ArrowRight, Check } from "lucide-react";
 import { Blob, type BlobColor, type BlobShape } from "./Blob";
+import { EdgeDeco } from "./EdgeDeco";
 
 const items: {
   tag: string;
@@ -38,6 +39,7 @@ const items: {
 export function Capabilities() {
   return (
     <section className="sec" id="capabilities" aria-labelledby="cap-title">
+      <EdgeDeco variant="cap" />
       <div className="wrap">
         <header className="sechead sechead--center rv">
           <span className="eyebrow">Kemampuan</span>

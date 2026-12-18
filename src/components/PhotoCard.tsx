@@ -34,10 +34,7 @@ export function PhotoCard() {
         <div className="mock__info">
           <span className="mock__path">~/andra/whoami</span>
           <h3>Rizky Putra Ichfiandra</h3>
-          <p>
-            A Computer Science student who designs and builds web products — from the first
-            wireframe to the last deploy.
-          </p>
+          <p>Computer Science student who designs and builds web apps from start to finish.</p>
           <div className="mock__rows">
             <div className="mock__row">
               <span>role</span>

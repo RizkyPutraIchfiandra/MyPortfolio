@@ -13,6 +13,7 @@ import { Process } from "@/components/site/Process";
 import { Faq } from "@/components/site/Faq";
 import { ContactSection } from "@/components/site/ContactSection";
 import { CombCta } from "@/components/site/CombCta";
+import { EdgeDeco } from "@/components/site/EdgeDeco";
 import { useReveal } from "@/components/site/useReveal";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import Footer from "@/components/Footer";
@@ -46,13 +47,16 @@ function Index() {
         <Capabilities />
 
         <section className="sec" id="projects" aria-labelledby="work-title">
+          <EdgeDeco variant="work" />
           <div className="wrap">
             <header className="sechead rv">
               <span className="eyebrow">Selected work</span>
               <h2 id="work-title">
                 Proyek <em>pilihan.</em>
               </h2>
-              <p className="lead">Figma files and shipped code. Both below.</p>
+              <p className="lead">
+                Desain Figma dan kode yang sudah rilis — klik salah satu buat lihat detailnya.
+              </p>
             </header>
 
             <h3 className="subhead rv">
