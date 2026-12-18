@@ -1654,6 +1654,165 @@ button {
   gap: 8px;
   margin-top: 4px;
 }
+/* projects — index list + modal */
+.plist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.prow__btn {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto 34px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--hair);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--tx);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    background 0.25s,
+    transform 0.25s var(--ease);
+}
+.prow__btn:hover,
+.prow__btn:focus-visible {
+  border-color: color-mix(in srgb, var(--acc, var(--lilac)) 55%, transparent);
+  background: var(--raised);
+  transform: translateY(-2px);
+}
+.prow__thumb {
+  display: block;
+  height: 56px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0b0e15;
+  border: 1px solid var(--hair);
+}
+.prow__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.4s var(--ease);
+}
+.prow__btn:hover .prow__thumb img {
+  transform: scale(1.06);
+}
+.prow__thumb--contain img {
+  object-fit: contain;
+}
+.prow__main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.prow__main b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.prow__main > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+.prow__tags {
+  display: flex;
+  gap: 6px;
+}
+.prow__tags .ptag {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--tx2);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  white-space: nowrap;
+}
+.prow__go {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--acc, var(--lilac));
+  color: var(--ink);
+  transition: transform 0.3s var(--ease);
+}
+.prow__btn:hover .prow__go {
+  transform: rotate(45deg);
+}
+.pmodal {
+  width: min(900px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: transparent;
+  color: var(--tx);
+  overflow: visible;
+}
+.pmodal::backdrop {
+  background: rgba(5, 7, 12, 0.74);
+  backdrop-filter: blur(6px);
+}
+.pmodal[open] {
+  animation: pmodalIn 0.26s var(--ease);
+}
+@keyframes pmodalIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+.pmodal__card {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  border-radius: 28px;
+}
+.pmodal__x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s var(--ease);
+}
+.pmodal__x:hover {
+  background: #fff;
+  transform: scale(1.06);
+}
 .btn--paper {
   background: rgba(255, 255, 255, 0.5);
   color: var(--ink);
@@ -2858,6 +3017,11 @@ textarea.input {
     background-position-x: 16px;
   }
 }
+@keyframes flowDashY {
+  to {
+    background-position-y: 16px;
+  }
+}
 @keyframes marq {
   to {
     transform: translateX(-50%);
@@ -3079,6 +3243,31 @@ textarea.input {
   .bio__body {
     padding: 22px 20px;
   }
+  .prow__btn {
+    grid-template-columns: 72px minmax(0, 1fr) 30px;
+    gap: 12px;
+    padding: 8px 12px 8px 8px;
+  }
+  .prow__thumb {
+    height: 46px;
+  }
+  .prow__tags {
+    display: none;
+  }
+  .prow__main b {
+    font-size: 14.5px;
+  }
+  .prow__go {
+    width: 30px;
+    height: 30px;
+  }
+  .pmodal {
+    width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+  .pmodal__card {
+    max-height: calc(100dvh - 24px);
+  }
   .pgrid {
     gap: 16px;
   }
@@ -3094,8 +3283,22 @@ textarea.input {
   .flow {
     grid-template-columns: 1fr;
   }
+  .fnode:not(:last-child)::after {
+    display: block;
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: -16px;
+    width: 2px;
+    height: 14px;
+    translate: -50% 0;
+    background: linear-gradient(180deg, var(--acc, var(--lilac)) 50%, transparent 0) 0 0 / 2px 8px
+      repeat-y;
+    animation: flowDashY 0.8s linear infinite;
+  }
   .fnode .blob {
-    display: none;
+    --sz: 22px;
+    display: block;
   }
   .price__facts {
     flex-direction: column;
@@ -3123,9 +3326,18 @@ textarea.input {
 }
 @media (max-width: 1040px) {
   .mnet--lens-left,
-  .mnet--lens-right,
-  .peek {
+  .mnet--lens-right {
     display: none;
+  }
+  .peek {
+    top: 10px;
+    scale: 0.7;
+  }
+  .peek--left {
+    left: -22px;
+  }
+  .peek--right {
+    right: -22px;
   }
 }
 @media (hover: none), (pointer: coarse) {
@@ -3169,7 +3381,8 @@ textarea.input {
   .topbar__status i,
   .foot__live i,
   .foot__heart svg,
-  .mock__cmd .cursor {
+  .mock__cmd .cursor,
+  .pmodal[open] {
     animation: none !important;
   }
   .lens {
