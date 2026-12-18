@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import type { PointerEvent } from "react";
 import { ArrowRight, Check, FileText } from "lucide-react";
 import { devProjects, figmaProjects } from "@/data/portfolio";
-import { EdgeDeco } from "./EdgeDeco";
 import { MascotNetwork } from "./MascotNetwork";
 
 const total = figmaProjects.length + devProjects.length;
@@ -119,7 +118,6 @@ export function LensStat() {
   return (
     <section className="price" aria-labelledby="lens-title">
       <div className="price__halo" aria-hidden="true" />
-      <EdgeDeco variant="price" />
       <MascotNetwork variant="lens-left" />
       <MascotNetwork variant="lens-right" />
       <div className="wrap price__in">

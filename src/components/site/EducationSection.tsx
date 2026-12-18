@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { education } from "@/data/portfolio";
 import { Blob, type BlobColor, type BlobShape } from "./Blob";
-import { EdgeDeco } from "./EdgeDeco";
 
 const accents = ["lilac", "amber", "mint"];
 const mascots: { shape: BlobShape; color: BlobColor }[] = [
@@ -13,7 +12,6 @@ const mascots: { shape: BlobShape; color: BlobColor }[] = [
 export function EducationSection() {
   return (
     <section className="sec" id="education" aria-labelledby="edu-title">
-      <EdgeDeco variant="edu" />
       <div className="wrap">
         <header className="sechead rv">
           <span className="eyebrow">Pendidikan</span>

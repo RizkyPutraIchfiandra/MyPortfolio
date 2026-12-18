@@ -4,14 +4,12 @@ import { PhotoCard } from "@/components/PhotoCard";
 import { stats } from "@/data/portfolio";
 import { Beam } from "./Beam";
 import { Blob } from "./Blob";
-import { EdgeDeco } from "./EdgeDeco";
 import { MascotNetwork } from "./MascotNetwork";
 
 export function Hero() {
   return (
     <section className="hero" id="top">
       <Beam />
-      <EdgeDeco variant="hero" />
       <MascotNetwork variant="hero-left" />
       <MascotNetwork variant="hero-right" />
 

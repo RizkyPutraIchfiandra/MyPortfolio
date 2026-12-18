@@ -36,6 +36,8 @@ export function Marquee() {
       <div className="marq__track" aria-hidden="true">
         {group("a")}
         {group("b")}
+        {group("c")}
+        {group("d")}
       </div>
     </div>
   );

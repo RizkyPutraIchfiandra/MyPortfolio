@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import { skills } from "@/data/portfolio";
-import { EdgeDeco } from "./EdgeDeco";
 import { MascotNetwork } from "./MascotNetwork";
 
 const focus = [
@@ -13,7 +12,6 @@ const focus = [
 export function AboutBento() {
   return (
     <section className="sec" id="about" aria-labelledby="about-title">
-      <EdgeDeco variant="about" />
       <MascotNetwork variant="about" />
       <div className="wrap">
         <header className="sechead rv">
